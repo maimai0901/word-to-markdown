@@ -1,0 +1,15 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build BAT to EXE
+        run: |
+          iexpress /n your_config.sed
